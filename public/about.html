@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MagAtelier - About the Artist</title>
+    <link rel="stylesheet" href="css/common.css">
+    <style>
+        body { min-height: 100vh; overflow-y: auto; overflow-x: hidden; }
+
+        /* Header */
+        .about-header {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+            background: rgba(13,13,26,0.92);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(201,169,110,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 3rem;
+            height: 64px;
+        }
+        .about-header .logo {
+            font-family: var(--font-display);
+            font-size: 1.4rem;
+            color: var(--accent);
+            letter-spacing: 0.12em;
+        }
+        .about-header nav {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+        .about-header nav a {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            letter-spacing: 0.04em;
+            transition: color 0.2s;
+        }
+        .about-header nav a:hover { color: var(--accent); }
+        .about-header nav .nav-3d {
+            padding: 0.45rem 1.2rem;
+            border: 1px solid rgba(201,169,110,0.3);
+            border-radius: 20px;
+            color: var(--accent);
+            font-weight: 500;
+        }
+        .about-header nav .nav-3d:hover { background: rgba(201,169,110,0.1); }
+
+        /* Hero */
+        .about-hero {
+            padding: 140px 3rem 40px;
+            max-width: 700px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        .about-hero h1 {
+            font-family: var(--font-display);
+            font-size: 3rem;
+            color: var(--text);
+            letter-spacing: 0.04em;
+            line-height: 1.2;
+            margin-bottom: 0.5rem;
+        }
+        .about-hero h1 span { color: var(--accent); }
+        .about-hero .subtitle {
+            font-size: 0.75rem;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            color: var(--accent);
+            font-weight: 500;
+        }
+
+        /* Bio section */
+        .about-section {
+            max-width: 680px;
+            margin: 0 auto;
+            padding: 2rem 2rem 5rem;
+        }
+
+        .bio-card {
+            background: rgba(30,30,48,0.35);
+            border: 1px solid rgba(201,169,110,0.1);
+            border-radius: 16px;
+            padding: 3rem 2.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+        .bio-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--accent), transparent);
+            opacity: 0.3;
+        }
+
+        .bio-text {
+            font-size: 1.05rem;
+            color: var(--text);
+            line-height: 1.85;
+            font-weight: 300;
+        }
+
+        .bio-signature {
+            margin-top: 2.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(201,169,110,0.1);
+            display: flex;
+            align-items: center;
+            gap: 1.2rem;
+        }
+        .signature-icon {
+            width: 48px; height: 48px;
+            border-radius: 50%;
+            border: 1px solid rgba(201,169,110,0.25);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .signature-icon svg {
+            width: 22px; height: 22px;
+            stroke: var(--accent);
+            fill: none;
+            stroke-width: 1.5;
+        }
+        .signature-name {
+            font-family: var(--font-display);
+            font-size: 1.1rem;
+            color: var(--text);
+            letter-spacing: 0.03em;
+        }
+        .signature-role {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            letter-spacing: 0.06em;
+            margin-top: 0.15rem;
+        }
+
+        /* CTA */
+        .about-cta {
+            text-align: center;
+            margin-top: 2.5rem;
+        }
+        .about-cta a {
+            display: inline-block;
+            padding: 0.85rem 2.5rem;
+            border: 1px solid rgba(201,169,110,0.35);
+            border-radius: 10px;
+            color: var(--accent);
+            font-size: 0.85rem;
+            font-weight: 500;
+            letter-spacing: 0.06em;
+            transition: all 0.3s;
+        }
+        .about-cta a:hover {
+            background: rgba(201,169,110,0.1);
+            border-color: var(--accent);
+            box-shadow: 0 8px 30px rgba(201,169,110,0.1);
+        }
+
+        /* Footer */
+        .about-footer {
+            padding: 3rem;
+            text-align: center;
+            border-top: 1px solid rgba(201,169,110,0.08);
+        }
+        .about-footer .footer-logo {
+            font-family: var(--font-display);
+            font-size: 1.1rem;
+            color: var(--accent);
+            letter-spacing: 0.1em;
+            margin-bottom: 0.3rem;
+        }
+        .about-footer p {
+            color: var(--text-muted);
+            font-size: 0.8rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 700px) {
+            .about-header { padding: 0 1.5rem; }
+            .about-hero { padding: 120px 1.5rem 30px; }
+            .about-hero h1 { font-size: 2rem; }
+            .about-section { padding: 1.5rem 1.5rem 4rem; }
+            .bio-card { padding: 2rem 1.5rem; }
+            .bio-text { font-size: 0.95rem; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="about-header">
+        <a href="index.html" class="logo">MagAtelier</a>
+        <nav>
+            <a href="classic.html">Collection</a>
+            <a href="about.html" style="color:var(--accent);">About</a>
+            <a href="contact.html">Contact</a>
+            <a href="gallery.html" class="nav-3d">3D Gallery</a>
+        </nav>
+    </header>
+
+    <!-- Hero -->
+    <section class="about-hero">
+        <h1>About the <span>Artist</span></h1>
+        <div class="subtitle">Magdalena Wichrowska</div>
+    </section>
+
+    <!-- Bio -->
+    <section class="about-section">
+        <div class="bio-card">
+            <p class="bio-text">
+                Magdalena Wichrowska is a Polish-born visual artist based in Los Angeles and the founder of MAG Atelier. Working primarily in oil, she creates luminous compositions that blend realism with abstraction, exploring themes of emotion, transformation, and human presence. Her work is inspired by her own journey, the people she has encountered along the way, and the atmosphere and landscapes of California. Guided by intuition, she builds each painting through layers of texture and light, inviting the viewer to enter and feel.
+            </p>
+
+            <div class="bio-signature">
+                <div class="signature-icon">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M12 19l7-7 3 3-7 7-3-3z"/>
+                        <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/>
+                        <path d="M2 2l7.586 7.586"/>
+                        <circle cx="11" cy="11" r="2"/>
+                    </svg>
+                </div>
+                <div>
+                    <div class="signature-name">Magdalena Wichrowska</div>
+                    <div class="signature-role">Founder &amp; Artist, MAG Atelier</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="about-cta">
+            <a href="classic.html">Explore the Collection</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="about-footer">
+        <div class="footer-logo">MagAtelier</div>
+        <p>Virtual Art Gallery &mdash; magatelier.art</p>
+    </footer>
+</body>
+</html>

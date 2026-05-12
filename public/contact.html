@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MagAtelier - Contact</title>
+    <link rel="stylesheet" href="css/common.css">
+    <style>
+        body { min-height: 100vh; overflow-y: auto; overflow-x: hidden; }
+
+        /* Header */
+        .contact-header {
+            position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+            background: rgba(13,13,26,0.92);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(201,169,110,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 3rem;
+            height: 64px;
+        }
+        .contact-header .logo {
+            font-family: var(--font-display);
+            font-size: 1.4rem;
+            color: var(--accent);
+            letter-spacing: 0.12em;
+        }
+        .contact-header nav {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+        .contact-header nav a {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            letter-spacing: 0.04em;
+            transition: color 0.2s;
+        }
+        .contact-header nav a:hover { color: var(--accent); }
+        .contact-header nav .nav-3d {
+            padding: 0.45rem 1.2rem;
+            border: 1px solid rgba(201,169,110,0.3);
+            border-radius: 20px;
+            color: var(--accent);
+            font-weight: 500;
+        }
+        .contact-header nav .nav-3d:hover { background: rgba(201,169,110,0.1); }
+
+        /* Hero */
+        .contact-hero {
+            padding: 140px 3rem 60px;
+            max-width: 700px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        .contact-hero h1 {
+            font-family: var(--font-display);
+            font-size: 3rem;
+            color: var(--text);
+            letter-spacing: 0.04em;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+        }
+        .contact-hero h1 span { color: var(--accent); }
+        .contact-hero p {
+            font-size: 1rem;
+            color: var(--text-muted);
+            line-height: 1.7;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        /* Form section */
+        .contact-section {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 0 2rem 5rem;
+        }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.4rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+        }
+        .form-group label {
+            font-size: 0.75rem;
+            font-weight: 500;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+        }
+        .form-group input,
+        .form-group textarea {
+            background: rgba(30,30,48,0.5);
+            border: 1px solid rgba(201,169,110,0.12);
+            border-radius: 10px;
+            padding: 0.85rem 1rem;
+            color: var(--text);
+            font-size: 0.95rem;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: rgba(201,169,110,0.4);
+            box-shadow: 0 0 0 3px rgba(201,169,110,0.08);
+            outline: none;
+        }
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: rgba(168,164,160,0.4);
+        }
+        .form-group textarea {
+            resize: vertical;
+            min-height: 140px;
+            line-height: 1.6;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.4rem;
+        }
+
+        .btn-submit {
+            margin-top: 0.5rem;
+            padding: 0.95rem 2rem;
+            background: var(--accent);
+            color: var(--primary);
+            font-family: var(--font-body);
+            font-size: 0.9rem;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .btn-submit:hover {
+            background: var(--accent-light);
+            box-shadow: 0 8px 30px rgba(201,169,110,0.2);
+        }
+        .btn-submit:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* Success / Error */
+        .form-status {
+            text-align: center;
+            padding: 1rem;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            display: none;
+        }
+        .form-status.success {
+            display: block;
+            background: rgba(46,204,113,0.1);
+            border: 1px solid rgba(46,204,113,0.25);
+            color: var(--success);
+        }
+        .form-status.error {
+            display: block;
+            background: rgba(231,76,60,0.1);
+            border: 1px solid rgba(231,76,60,0.25);
+            color: var(--danger);
+        }
+
+        /* Info cards */
+        .contact-info {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.2rem;
+            margin-bottom: 3rem;
+        }
+        .info-card {
+            background: rgba(30,30,48,0.35);
+            border: 1px solid rgba(201,169,110,0.08);
+            border-radius: 12px;
+            padding: 1.5rem 1.2rem;
+            text-align: center;
+            transition: border-color 0.3s;
+        }
+        .info-card:hover { border-color: rgba(201,169,110,0.2); }
+        .info-card svg {
+            width: 24px; height: 24px;
+            stroke: var(--accent);
+            fill: none;
+            stroke-width: 1.5;
+            margin-bottom: 0.8rem;
+        }
+        .info-card .info-label {
+            font-size: 0.65rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: 0.3rem;
+        }
+        .info-card .info-value {
+            font-size: 0.85rem;
+            color: var(--text);
+        }
+
+        /* Footer */
+        .contact-footer {
+            padding: 3rem;
+            text-align: center;
+            border-top: 1px solid rgba(201,169,110,0.08);
+        }
+        .contact-footer .footer-logo {
+            font-family: var(--font-display);
+            font-size: 1.1rem;
+            color: var(--accent);
+            letter-spacing: 0.1em;
+            margin-bottom: 0.3rem;
+        }
+        .contact-footer p {
+            color: var(--text-muted);
+            font-size: 0.8rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 700px) {
+            .contact-header { padding: 0 1.5rem; }
+            .contact-hero { padding: 120px 1.5rem 40px; }
+            .contact-hero h1 { font-size: 2rem; }
+            .contact-section { padding: 0 1.5rem 4rem; }
+            .form-row { grid-template-columns: 1fr; }
+            .contact-info { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="contact-header">
+        <a href="index.html" class="logo">MagAtelier</a>
+        <nav>
+            <a href="classic.html">Collection</a>
+            <a href="about.html">About</a>
+            <a href="contact.html" style="color:var(--accent);">Contact</a>
+            <a href="gallery.html" class="nav-3d">3D Gallery</a>
+        </nav>
+    </header>
+
+    <!-- Hero -->
+    <section class="contact-hero">
+        <h1>Get in <span>Touch</span></h1>
+        <p>Have a question about an artwork, interested in a commission, or want to collaborate? We'd love to hear from you.</p>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact-section">
+        <!-- Info Cards -->
+        <div class="contact-info">
+            <div class="info-card">
+                <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                <div class="info-label">Email</div>
+                <div class="info-value">hello@magatelier.art</div>
+            </div>
+            <div class="info-card">
+                <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                <div class="info-label">Location</div>
+                <div class="info-value">Online Gallery</div>
+            </div>
+            <div class="info-card">
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                <div class="info-label">Response</div>
+                <div class="info-value">Within 24 hours</div>
+            </div>
+        </div>
+
+        <!-- Form -->
+        <form class="contact-form" id="contact-form">
+            <div id="form-status" class="form-status"></div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="contact-name">Name</label>
+                    <input type="text" id="contact-name" name="name" placeholder="Your name" required>
+                </div>
+                <div class="form-group">
+                    <label for="contact-email">Email</label>
+                    <input type="email" id="contact-email" name="email" placeholder="your@email.com" required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="contact-subject">Subject</label>
+                <input type="text" id="contact-subject" name="subject" placeholder="What is this about?">
+            </div>
+
+            <div class="form-group">
+                <label for="contact-message">Message</label>
+                <textarea id="contact-message" name="message" placeholder="Tell us more..." required></textarea>
+            </div>
+
+            <button type="submit" class="btn-submit" id="btn-submit">Send Message</button>
+        </form>
+    </section>
+
+    <!-- Footer -->
+    <footer class="contact-footer">
+        <div class="footer-logo">MagAtelier</div>
+        <p>Virtual Art Gallery &mdash; magatelier.art</p>
+    </footer>
+
+    <script>
+    (function() {
+        const form = document.getElementById('contact-form');
+        const status = document.getElementById('form-status');
+        const btn = document.getElementById('btn-submit');
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            status.className = 'form-status';
+            status.style.display = 'none';
+            btn.disabled = true;
+            btn.textContent = 'Sending...';
+
+            const data = {
+                name: document.getElementById('contact-name').value,
+                email: document.getElementById('contact-email').value,
+                subject: document.getElementById('contact-subject').value,
+                message: document.getElementById('contact-message').value
+            };
+
+            try {
+                const res = await fetch('api/contact', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
+                });
+                if (res.ok) {
+                    status.textContent = 'Message sent successfully! We\'ll get back to you soon.';
+                    status.className = 'form-status success';
+                    form.reset();
+                } else {
+                    const err = await res.json();
+                    status.textContent = err.error || 'Failed to send message. Please try again.';
+                    status.className = 'form-status error';
+                }
+            } catch {
+                status.textContent = 'Connection error. Please try again later.';
+                status.className = 'form-status error';
+            }
+
+            btn.disabled = false;
+            btn.textContent = 'Send Message';
+        });
+    })();
+    </script>
+</body>
+</html>

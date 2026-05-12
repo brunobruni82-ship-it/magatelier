@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MagAtelier - Gallery</title>
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/classic.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="classic-header">
+        <a href="index.html" class="classic-logo">MagAtelier</a>
+        <nav class="classic-nav">
+            <a href="#gallery">Collection</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+            <a href="gallery.html" class="nav-3d">Enter 3D Gallery</a>
+        </nav>
+    </header>
+
+    <!-- Hero -->
+    <section class="classic-hero">
+        <h1>Curated <span>Art</span> Collection</h1>
+        <p>Explore our gallery of extraordinary artworks. Each piece has been carefully selected for its artistic merit and cultural significance.</p>
+        <div class="artwork-count" id="artwork-count"></div>
+    </section>
+
+    <!-- Gallery -->
+    <section class="classic-gallery" id="gallery">
+        <h2>Collection</h2>
+        <div class="masonry" id="masonry-grid">
+            <div class="classic-loading"><div class="loading-spinner"></div></div>
+        </div>
+    </section>
+
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox">
+        <button class="lightbox-close" id="lightbox-close">&times;</button>
+        <div class="lightbox-left">
+            <img class="lightbox-img" id="lightbox-img" src="" alt="">
+        </div>
+        <div class="lightbox-right">
+            <h2 class="lightbox-title" id="lightbox-title"></h2>
+            <div class="lightbox-artist" id="lightbox-artist"></div>
+            <div class="lightbox-meta" id="lightbox-meta"></div>
+            <p class="lightbox-desc" id="lightbox-desc"></p>
+            <div class="lightbox-price" id="lightbox-price"></div>
+            <div class="lightbox-nav">
+                <button id="lightbox-prev">Previous</button>
+                <button id="lightbox-next">Next</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="classic-footer" id="about">
+        <div class="footer-logo">MagAtelier</div>
+        <p>Virtual Art Gallery &mdash; magatelier.art</p>
+    </footer>
+
+    <script src="js/classic-app.js"></script>
+</body>
+</html>

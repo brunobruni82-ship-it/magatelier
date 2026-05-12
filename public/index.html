@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MagAtelier - Virtual Art Gallery</title>
+    <link rel="stylesheet" href="css/common.css">
+    <style>
+        /* ── Full-page layout ── */
+        body {
+            min-height: 100vh;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* ── Cinematic background ── */
+        .bg-scene {
+            position: fixed; inset: 0; z-index: -2;
+            background:
+                radial-gradient(ellipse 120% 80% at 20% 50%, rgba(201,169,110,0.07) 0%, transparent 60%),
+                radial-gradient(ellipse 100% 100% at 80% 20%, rgba(100,80,160,0.06) 0%, transparent 50%),
+                radial-gradient(ellipse 80% 120% at 60% 80%, rgba(201,169,110,0.05) 0%, transparent 50%),
+                linear-gradient(175deg, #0a0a14 0%, #0d0d1a 30%, #111122 60%, #0d0d1a 100%);
+        }
+
+        /* Animated gold particles */
+        .bg-particles {
+            position: fixed; inset: 0; z-index: -1;
+            overflow: hidden;
+            pointer-events: none;
+        }
+        .particle {
+            position: absolute;
+            width: 2px; height: 2px;
+            background: var(--accent);
+            border-radius: 50%;
+            opacity: 0;
+            animation: float-up linear infinite;
+        }
+        @keyframes float-up {
+            0%   { opacity: 0; transform: translateY(100vh) scale(0); }
+            10%  { opacity: 0.6; }
+            90%  { opacity: 0.3; }
+            100% { opacity: 0; transform: translateY(-10vh) scale(1); }
+        }
+
+        /* Soft vignette */
+        .bg-vignette {
+            position: fixed; inset: 0; z-index: -1;
+            background: radial-gradient(ellipse 70% 70% at 50% 50%, transparent 40%, rgba(6,6,12,0.6) 100%);
+            pointer-events: none;
+        }
+
+        /* ── Landing content ── */
+        .landing {
+            text-align: center;
+            max-width: 680px;
+            padding: 2rem;
+            animation: fade-in 1.2s ease-out;
+        }
+        @keyframes fade-in {
+            from { opacity: 0; transform: translateY(20px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Logo */
+        .logo {
+            margin-bottom: 0.6rem;
+        }
+        .logo-text {
+            font-family: var(--font-display);
+            font-size: 4.5rem;
+            font-weight: 700;
+            letter-spacing: 0.18em;
+            color: var(--accent);
+            line-height: 1;
+            text-shadow: 0 0 80px rgba(201,169,110,0.15);
+        }
+        .logo-line {
+            width: 80px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--accent), transparent);
+            margin: 1rem auto;
+        }
+        .tagline {
+            font-family: var(--font-body);
+            font-size: 0.85rem;
+            font-weight: 300;
+            color: var(--text-muted);
+            letter-spacing: 0.35em;
+            text-transform: uppercase;
+        }
+
+        /* ── Choices ── */
+        .choices {
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            margin-top: 3.5rem;
+        }
+
+        .choice-card {
+            position: relative;
+            background: rgba(30,30,48,0.5);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(201,169,110,0.12);
+            border-radius: 20px;
+            padding: 2.5rem 2rem 2rem;
+            width: 260px;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            text-decoration: none;
+            color: var(--text);
+            overflow: hidden;
+        }
+        .choice-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 20px;
+            background: linear-gradient(135deg, rgba(201,169,110,0.06) 0%, transparent 60%);
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+        .choice-card:hover {
+            border-color: rgba(201,169,110,0.4);
+            transform: translateY(-6px);
+            box-shadow:
+                0 20px 60px rgba(0,0,0,0.4),
+                0 0 40px rgba(201,169,110,0.08);
+            color: var(--text);
+        }
+        .choice-card:hover::before {
+            opacity: 1;
+        }
+
+        .choice-icon {
+            position: relative;
+            width: 64px; height: 64px;
+            margin: 0 auto 1.4rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .choice-icon svg {
+            width: 36px; height: 36px;
+            stroke: var(--accent);
+            fill: none;
+            stroke-width: 1.5;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+        .choice-icon::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            border: 1px solid rgba(201,169,110,0.15);
+            transition: all 0.4s;
+        }
+        .choice-card:hover .choice-icon::after {
+            border-color: rgba(201,169,110,0.35);
+            box-shadow: 0 0 20px rgba(201,169,110,0.1);
+        }
+
+        .choice-title {
+            font-family: var(--font-display);
+            font-size: 1.35rem;
+            font-weight: 600;
+            margin-bottom: 0.3rem;
+            letter-spacing: 0.03em;
+        }
+        .choice-detail {
+            font-size: 0.7rem;
+            color: var(--accent);
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            margin-bottom: 0.8rem;
+            font-weight: 500;
+        }
+        .choice-desc {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            line-height: 1.65;
+            font-weight: 300;
+        }
+
+        /* ── Footer ── */
+        .landing-footer {
+            margin-top: 3.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1.5rem;
+        }
+        .footer-link {
+            font-size: 0.7rem;
+            color: rgba(201,169,110,0.25);
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            transition: color 0.3s;
+        }
+        .footer-link:hover { color: var(--accent); }
+        .footer-dot {
+            width: 3px; height: 3px;
+            border-radius: 50%;
+            background: rgba(201,169,110,0.15);
+        }
+
+        /* ── Mobile ── */
+        @media (max-width: 640px) {
+            .logo-text { font-size: 2.8rem; letter-spacing: 0.12em; }
+            .tagline { font-size: 0.72rem; letter-spacing: 0.25em; }
+            .choices {
+                flex-direction: column;
+                align-items: center;
+                gap: 1.2rem;
+                margin-top: 2.5rem;
+            }
+            .choice-card {
+                width: 85vw;
+                max-width: 320px;
+                padding: 2rem 1.6rem 1.6rem;
+            }
+            .landing-footer { margin-top: 2.5rem; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Background -->
+    <div class="bg-scene"></div>
+    <div class="bg-particles" id="particles"></div>
+    <div class="bg-vignette"></div>
+
+    <!-- Content -->
+    <div class="landing">
+        <div class="logo">
+            <div class="logo-text">MagAtelier</div>
+        </div>
+        <div class="logo-line"></div>
+        <div class="tagline">Virtual Art Gallery</div>
+
+        <div class="choices">
+            <!-- 3D Gallery — auto-detects desktop/mobile -->
+            <a href="gallery.html" class="choice-card" id="card-3d">
+                <div class="choice-icon">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                        <path d="M2 17l10 5 10-5"/>
+                        <path d="M2 12l10 5 10-5"/>
+                    </svg>
+                </div>
+                <div class="choice-title">3D Gallery</div>
+                <div class="choice-detail" id="detail-3d">First-Person Experience</div>
+                <div class="choice-desc" id="desc-3d">Walk through a photorealistic gallery room and explore the art collection in an immersive 3D environment.</div>
+            </a>
+
+            <!-- Traditional — routes to classic.html or mobile.html -->
+            <a href="classic.html" class="choice-card" id="card-traditional">
+                <div class="choice-icon">
+                    <svg viewBox="0 0 24 24">
+                        <rect x="3" y="3" width="7" height="7" rx="1"/>
+                        <rect x="14" y="3" width="7" height="7" rx="1"/>
+                        <rect x="3" y="14" width="7" height="7" rx="1"/>
+                        <rect x="14" y="14" width="7" height="7" rx="1"/>
+                    </svg>
+                </div>
+                <div class="choice-title">Classic Gallery</div>
+                <div class="choice-detail" id="detail-classic">Curated Collection</div>
+                <div class="choice-desc" id="desc-classic">Browse the artwork collection in an elegant gallery layout with detailed views and easy navigation.</div>
+            </a>
+        </div>
+
+        <div class="landing-footer">
+            <a href="about.html" class="footer-link">About</a>
+            <div class="footer-dot"></div>
+            <a href="contact.html" class="footer-link">Contact</a>
+            <div class="footer-dot"></div>
+            <a href="admin.html" class="footer-link">Admin</a>
+        </div>
+    </div>
+
+    <!-- Floating particles -->
+    <script>
+    (function() {
+        const container = document.getElementById('particles');
+        const count = window.innerWidth < 640 ? 15 : 30;
+        for (let i = 0; i < count; i++) {
+            const p = document.createElement('div');
+            p.className = 'particle';
+            p.style.left = Math.random() * 100 + '%';
+            p.style.width = p.style.height = (1 + Math.random() * 2) + 'px';
+            p.style.animationDuration = (8 + Math.random() * 16) + 's';
+            p.style.animationDelay = (Math.random() * 12) + 's';
+            container.appendChild(p);
+        }
+    })();
+    </script>
+
+    <!-- Device detection + auto-routing -->
+    <script src="js/device-detect.js"></script>
+    <script>
+    (function() {
+        const isMobile = MagAtelier.device === 'mobile';
+
+        if (isMobile) {
+            // 3D card: update hint for touch controls
+            document.getElementById('detail-3d').textContent = 'Touch Joystick Controls';
+            document.getElementById('desc-3d').textContent =
+                'Explore a photorealistic gallery room with virtual joystick controls optimized for your device.';
+
+            // Traditional card: route to mobile version
+            document.getElementById('card-traditional').href = 'mobile.html';
+            document.getElementById('detail-classic').textContent = 'Swipe & Browse';
+            document.getElementById('desc-classic').textContent =
+                'Scroll through the artwork collection in a touch-friendly card layout with swipe navigation.';
+        }
+    })();
+    </script>
+</body>
+</html>

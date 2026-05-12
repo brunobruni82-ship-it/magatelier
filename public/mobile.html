@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MagAtelier - Art Gallery</title>
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/mobile.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="mobile-header">
+        <div class="mobile-logo">MagAtelier</div>
+        <button class="mobile-nav-btn" id="nav-open">&#9776;</button>
+    </header>
+
+    <!-- Navigation overlay -->
+    <nav class="mobile-nav" id="mobile-nav">
+        <button class="mobile-nav-close" id="nav-close">&times;</button>
+        <a href="index.html">Home</a>
+        <a href="gallery.html">3D Gallery</a>
+        <a href="#gallery">Collection</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+    </nav>
+
+    <!-- Hero -->
+    <section class="mobile-hero">
+        <h1>MagAtelier</h1>
+        <p>Discover extraordinary artworks in our curated virtual gallery</p>
+        <a href="gallery.html" class="cta-3d">Explore in 3D</a>
+    </section>
+
+    <!-- Gallery Grid -->
+    <section class="mobile-gallery" id="gallery">
+        <h2>Collection</h2>
+        <div class="artwork-grid" id="artwork-grid">
+            <div class="mobile-loading"><div class="loading-spinner"></div></div>
+        </div>
+    </section>
+
+    <!-- Expanded View -->
+    <div class="artwork-expanded" id="artwork-expanded">
+        <div class="expanded-close">
+            <button id="expanded-close-btn">&times;</button>
+        </div>
+        <img class="expanded-image" id="expanded-image" src="" alt="">
+        <div class="expanded-info">
+            <h2 class="expanded-title" id="expanded-title"></h2>
+            <div class="expanded-artist" id="expanded-artist"></div>
+            <div class="expanded-meta" id="expanded-meta"></div>
+            <p class="expanded-desc" id="expanded-desc"></p>
+            <div class="expanded-price" id="expanded-price"></div>
+            <div class="expanded-nav">
+                <button id="expanded-prev">Previous</button>
+                <button id="expanded-next">Next</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="mobile-footer" id="about">
+        <div class="footer-logo">MagAtelier</div>
+        <p>Virtual Art Gallery</p>
+        <p style="margin-top:1rem;">magatelier.art</p>
+    </footer>
+
+    <script src="js/mobile-app.js"></script>
+</body>
+</html>

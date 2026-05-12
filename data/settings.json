@@ -1,0 +1,11 @@
+{
+  "galleryName": "MagAtelier",
+  "wallColor": "#f5f0eb",
+  "floorTone": "warm",
+  "lightingMood": "museum",
+  "spotlightIntensity": 1.5,
+  "ambientIntensity": 0.3,
+  "roomLength": 30,
+  "roomWidth": 12,
+  "roomHeight": 5
+}

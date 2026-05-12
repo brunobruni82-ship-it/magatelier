@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MagAtelier - 3D Gallery</title>
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/gallery.css">
+</head>
+<body>
+    <!-- Loading screen -->
+    <div id="loading-screen">
+        <div class="loading-content">
+            <div class="loading-logo">MagAtelier</div>
+            <div class="loading-spinner"></div>
+            <div class="loading-text" id="loading-text">Loading gallery...</div>
+        </div>
+    </div>
+
+    <!-- Pointer lock blocker (desktop) -->
+    <div id="blocker">
+        <div id="blocker-content">
+            <div class="blocker-title">MagAtelier</div>
+            <div class="blocker-subtitle">Virtual Art Gallery</div>
+            <div class="blocker-instructions">
+                <p>Click to enter the gallery</p>
+                <div class="controls-hint">
+                    <div class="key-row">
+                        <kbd>W</kbd>
+                    </div>
+                    <div class="key-row">
+                        <kbd>A</kbd><kbd>S</kbd><kbd>D</kbd>
+                    </div>
+                    <span>Move</span>
+                    <span style="margin-left:1.5rem">Mouse = Look</span>
+                </div>
+            </div>
+            <div class="blocker-links">
+                <a href="index.html">Back to Home</a>
+                <a href="classic.html">Classic View</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mobile blocker (touch devices) -->
+    <div id="mobile-blocker">
+        <div class="mobile-blocker-content">
+            <div class="blocker-title">MagAtelier</div>
+            <div class="blocker-subtitle">Virtual Art Gallery</div>
+            <div class="mobile-blocker-instructions">
+                <p>Tap to enter the gallery</p>
+                <div class="mobile-controls-diagram">
+                    <div class="diagram-item">
+                        <div class="diagram-circle">L</div>
+                        <span>Move</span>
+                    </div>
+                    <div class="diagram-item">
+                        <div class="diagram-circle">R</div>
+                        <span>Look</span>
+                    </div>
+                    <div class="diagram-item">
+                        <div class="diagram-circle">+</div>
+                        <span>Interact</span>
+                    </div>
+                </div>
+            </div>
+            <div class="blocker-links">
+                <a href="index.html" onclick="event.stopPropagation()">Home</a>
+                <a href="mobile.html" onclick="event.stopPropagation()">Classic View</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- HUD overlay -->
+    <div id="hud" style="display:none;">
+        <div id="crosshair">+</div>
+        <div id="gallery-name"></div>
+        <div id="hint-text">Click on a painting to view details</div>
+        <div id="vr-container"></div>
+        <button id="quality-toggle" title="Toggle quality">HD</button>
+    </div>
+
+    <!-- Artwork info panel -->
+    <div id="info-panel" class="hidden">
+        <button id="info-close">&times;</button>
+        <div id="info-image-wrap">
+            <img id="info-image" src="" alt="">
+        </div>
+        <h2 id="info-title"></h2>
+        <div id="info-artist"></div>
+        <div id="info-meta"></div>
+        <p id="info-description"></p>
+        <div id="info-price"></div>
+    </div>
+
+    <!-- Three.js r128 CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/PointerLockControls.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/EffectComposer.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/RenderPass.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/ShaderPass.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/shaders/CopyShader.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/SSAOPass.js"></script>
+
+    <!-- Gallery modules -->
+    <script src="js/gallery-room.js"></script>
+    <script src="js/gallery-artworks.js"></script>
+    <script src="js/gallery-joystick.js"></script>
+    <script src="js/gallery-controls.js"></script>
+    <script src="js/gallery-vr.js"></script>
+    <script src="js/gallery-ui.js"></script>
+    <script src="js/gallery-main.js"></script>
+</body>
+</html>

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MagAtelier - Admin Panel</title>
+    <link rel="stylesheet" href="css/common.css">
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+    <!-- Login View -->
+    <div id="login-view">
+        <div class="login-container">
+            <h2>MagAtelier</h2>
+            <div class="login-subtitle">Admin Panel</div>
+            <form class="login-form" id="login-form">
+                <input type="password" id="login-password" placeholder="Enter admin password" autofocus>
+                <button type="submit" class="btn btn-primary">Login</button>
+                <div class="login-error" id="login-error"></div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Dashboard View -->
+    <div id="dashboard-view" style="display:none;">
+        <header class="admin-header">
+            <h1>MagAtelier Admin</h1>
+            <div class="admin-nav">
+                <a href="gallery.html">3D Gallery</a>
+                <a href="classic.html">Classic View</a>
+                <button class="btn btn-outline" id="btn-logout">Logout</button>
+            </div>
+        </header>
+
+        <div class="admin-container">
+            <!-- Artworks Section -->
+            <div class="section-header">
+                <h2>Artworks</h2>
+                <button class="btn btn-primary" id="btn-add-artwork">+ Add Artwork</button>
+            </div>
+            <div class="artwork-admin-grid" id="artworks-grid"></div>
+
+            <!-- Settings Section -->
+            <div class="section-header" style="margin-top:2rem;">
+                <h2>Gallery Settings</h2>
+                <button class="btn btn-primary" id="btn-save-settings">Save Settings</button>
+            </div>
+            <div class="settings-grid" id="settings-form">
+                <div class="form-group">
+                    <label>Gallery Name</label>
+                    <input type="text" id="set-name" placeholder="MagAtelier">
+                </div>
+                <div class="form-group">
+                    <label>Wall Color</label>
+                    <input type="color" id="set-wall-color" value="#f5f0eb">
+                </div>
+                <div class="form-group">
+                    <label>Spotlight Intensity</label>
+                    <input type="range" id="set-spotlight" min="0.5" max="3" step="0.1" value="1.5">
+                </div>
+                <div class="form-group">
+                    <label>Ambient Intensity</label>
+                    <input type="range" id="set-ambient" min="0.05" max="1" step="0.05" value="0.3">
+                </div>
+                <div class="form-group">
+                    <label>Room Length (m)</label>
+                    <input type="number" id="set-room-length" min="10" max="100" value="30">
+                </div>
+                <div class="form-group">
+                    <label>Room Width (m)</label>
+                    <input type="number" id="set-room-width" min="6" max="30" value="12">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Artwork Modal -->
+    <div class="modal-overlay hidden" id="artwork-modal">
+        <div class="modal-content">
+            <h2 id="modal-title">Add Artwork</h2>
+            <form id="artwork-form">
+                <input type="hidden" id="art-id">
+                <div class="form-group">
+                    <label>Image</label>
+                    <div class="drop-zone" id="drop-zone">
+                        <input type="file" id="art-file" accept="image/*">
+                        <p>Drop image here or click to browse</p>
+                        <img id="art-preview" style="display:none;">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Title</label>
+                    <input type="text" id="art-title" required placeholder="Artwork title">
+                </div>
+                <div class="form-group">
+                    <label>Artist</label>
+                    <input type="text" id="art-artist" required placeholder="Artist name">
+                </div>
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea id="art-description" placeholder="About this artwork..."></textarea>
+                </div>
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem;">
+                    <div class="form-group">
+                        <label>Price</label>
+                        <input type="text" id="art-price" placeholder="$5,000">
+                    </div>
+                    <div class="form-group">
+                        <label>Year</label>
+                        <input type="number" id="art-year" placeholder="2025">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Medium</label>
+                    <input type="text" id="art-medium" placeholder="Oil on canvas">
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-outline" id="modal-cancel">Cancel</button>
+                    <button type="submit" class="btn btn-primary" id="modal-save">Save</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/admin-app.js"></script>
+</body>
+</html>
