@@ -82,5 +82,35 @@
     "height": 900,
     "order": 5,
     "createdAt": "2026-03-30T00:00:00.000Z"
+  },
+  {
+    "id": "mag-united",
+    "title": "United",
+    "artist": "Magdalena Wichrowska",
+    "description": "A powerful wave shaped by emotion and light. The painting captures the intensity of connection — the moment two energies become one. Warm tones and flowing movement symbolize passion, transformation, and emotional force.",
+    "price": "",
+    "medium": "Oil on canvas",
+    "dimensions": "30x40 inch",
+    "year": 2026,
+    "image": "united.jpg",
+    "width": 900,
+    "height": 1200,
+    "order": 6,
+    "createdAt": "2026-05-12T00:00:00.000Z"
+  },
+  {
+    "id": "mag-left-in-the-sand",
+    "title": "Left in the Sand",
+    "artist": "Magdalena Wichrowska",
+    "description": "A heart drawn in the sand during sunset, left behind as a quiet trace of love. The glowing light, ocean reflections, and textured surface evoke memory, warmth, and the beauty of fleeting moments that remain forever within us.",
+    "price": "",
+    "medium": "Oil on canvas",
+    "dimensions": "30x40 inch",
+    "year": 2026,
+    "image": "ember-tide.jpg",
+    "width": 900,
+    "height": 1200,
+    "order": 7,
+    "createdAt": "2026-05-12T00:00:00.000Z"
   }
 ]

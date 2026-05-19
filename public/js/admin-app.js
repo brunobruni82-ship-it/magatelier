@@ -49,6 +49,7 @@
         loginView.style.display = 'none';
         dashView.style.display = 'block';
         loadArtworks();
+        loadAbout();
         loadSettings();
     }
 
@@ -211,6 +212,7 @@
         document.getElementById('art-price').value = art.price || '';
         document.getElementById('art-year').value = art.year || '';
         document.getElementById('art-medium').value = art.medium || '';
+        document.getElementById('art-dimensions').value = art.dimensions || '';
 
         if (art.image && !art.image.startsWith('sample-')) {
             artPreview.src = 'uploads/' + art.image;
@@ -262,6 +264,7 @@
         formData.append('price', document.getElementById('art-price').value);
         formData.append('year', document.getElementById('art-year').value);
         formData.append('medium', document.getElementById('art-medium').value);
+        formData.append('dimensions', document.getElementById('art-dimensions').value);
 
         if (selectedFile) formData.append('image', selectedFile);
 
@@ -318,6 +321,72 @@
             });
             alert('Settings saved!');
         } catch { alert('Failed to save settings'); }
+    });
+
+    // --- About Page ---
+    const aboutName = document.getElementById('about-name');
+    const aboutSubtitle = document.getElementById('about-subtitle');
+    const aboutBio = document.getElementById('about-bio');
+    const portraitPreview = document.getElementById('portrait-preview');
+    const portraitFile = document.getElementById('portrait-file');
+    const portraitDropZone = document.getElementById('portrait-drop-zone');
+    let selectedPortrait = null;
+
+    async function loadAbout() {
+        try {
+            const res = await fetch(API + 'api/about');
+            const about = await res.json();
+            aboutName.value = about.artistName || '';
+            aboutSubtitle.value = about.subtitle || '';
+            aboutBio.value = about.bio || '';
+            if (about.portrait) {
+                portraitPreview.src = 'uploads/' + about.portrait;
+                portraitPreview.style.display = 'block';
+            }
+        } catch {}
+    }
+
+    portraitFile.addEventListener('change', (e) => {
+        if (e.target.files[0]) previewPortrait(e.target.files[0]);
+    });
+    portraitDropZone.addEventListener('dragover', (e) => { e.preventDefault(); portraitDropZone.classList.add('drag-active'); });
+    portraitDropZone.addEventListener('dragleave', () => portraitDropZone.classList.remove('drag-active'));
+    portraitDropZone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        portraitDropZone.classList.remove('drag-active');
+        if (e.dataTransfer.files[0]) previewPortrait(e.dataTransfer.files[0]);
+    });
+
+    function previewPortrait(file) {
+        selectedPortrait = file;
+        const reader = new FileReader();
+        reader.onload = (e) => {
+            portraitPreview.src = e.target.result;
+            portraitPreview.style.display = 'block';
+        };
+        reader.readAsDataURL(file);
+    }
+
+    document.getElementById('btn-save-about').addEventListener('click', async () => {
+        const formData = new FormData();
+        formData.append('artistName', aboutName.value);
+        formData.append('subtitle', aboutSubtitle.value);
+        formData.append('bio', aboutBio.value);
+        if (selectedPortrait) formData.append('portrait', selectedPortrait);
+
+        try {
+            const res = await fetch(API + 'api/about', {
+                method: 'PUT',
+                headers: { 'Authorization': 'Bearer ' + token },
+                body: formData
+            });
+            if (res.ok) {
+                selectedPortrait = null;
+                alert('About page saved!');
+            } else {
+                alert('Failed to save about page');
+            }
+        } catch { alert('Error saving about page'); }
     });
 
     // --- Init ---

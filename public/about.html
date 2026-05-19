@@ -110,6 +110,20 @@
             align-items: center;
             gap: 1.2rem;
         }
+        /* Artist portrait */
+        .artist-portrait {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+        .artist-portrait img {
+            width: 180px; height: 180px;
+            border-radius: 50%;
+            object-fit: cover;
+            object-position: center 15%;
+            border: 2px solid rgba(201,169,110,0.3);
+            box-shadow: 0 8px 40px rgba(0,0,0,0.4), 0 0 60px rgba(201,169,110,0.08);
+        }
+
         .signature-icon {
             width: 48px; height: 48px;
             border-radius: 50%;
@@ -210,6 +224,9 @@
     <!-- Bio -->
     <section class="about-section">
         <div class="bio-card">
+            <div class="artist-portrait">
+                <img src="assets/artist-portrait.jpg" alt="Magdalena Wichrowska">
+            </div>
             <p class="bio-text">
                 Magdalena Wichrowska is a Polish-born visual artist based in Los Angeles and the founder of MAG Atelier. Working primarily in oil, she creates luminous compositions that blend realism with abstraction, exploring themes of emotion, transformation, and human presence. Her work is inspired by her own journey, the people she has encountered along the way, and the atmosphere and landscapes of California. Guided by intuition, she builds each painting through layers of texture and light, inviting the viewer to enter and feel.
             </p>

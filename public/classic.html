@@ -8,6 +8,11 @@
     <link rel="stylesheet" href="css/classic.css">
 </head>
 <body>
+    <!-- Cinematic background (same as home page) -->
+    <div class="bg-scene"></div>
+    <div class="bg-particles" id="particles"></div>
+    <div class="bg-vignette"></div>
+
     <!-- Header -->
     <header class="classic-header">
         <a href="index.html" class="classic-logo">MagAtelier</a>
@@ -58,6 +63,23 @@
         <div class="footer-logo">MagAtelier</div>
         <p>Virtual Art Gallery &mdash; magatelier.art</p>
     </footer>
+
+    <!-- Floating particles (same as home) -->
+    <script>
+    (function() {
+        const container = document.getElementById('particles');
+        const count = window.innerWidth < 640 ? 15 : 30;
+        for (let i = 0; i < count; i++) {
+            const p = document.createElement('div');
+            p.className = 'particle';
+            p.style.left = Math.random() * 100 + '%';
+            p.style.width = p.style.height = (1 + Math.random() * 2) + 'px';
+            p.style.animationDuration = (8 + Math.random() * 16) + 's';
+            p.style.animationDelay = (Math.random() * 12) + 's';
+            container.appendChild(p);
+        }
+    })();
+    </script>
 
     <script src="js/classic-app.js"></script>
 </body>

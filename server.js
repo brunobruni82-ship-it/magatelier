@@ -130,6 +130,7 @@ app.post('/api/artworks', requireAuth, upload.single('image'), (req, res) => {
         description: data.description || '',
         price: data.price || '',
         medium: data.medium || '',
+        dimensions: data.dimensions || '',
         year: parseInt(data.year) || null,
         image: req.file ? req.file.filename : '',
         width: parseInt(data.width) || 0,
@@ -156,6 +157,7 @@ app.put('/api/artworks/:id', requireAuth, upload.single('image'), (req, res) => 
     if (data.description !== undefined) art.description = data.description;
     if (data.price !== undefined) art.price = data.price;
     if (data.medium !== undefined) art.medium = data.medium;
+    if (data.dimensions !== undefined) art.dimensions = data.dimensions;
     if (data.year !== undefined) art.year = parseInt(data.year) || null;
 
     if (req.file) {
@@ -229,6 +231,40 @@ app.post('/api/contact', (req, res) => {
     });
     writeJSON(MESSAGES_FILE, messages);
     res.json({ ok: true });
+});
+
+// ==================== ABOUT PAGE ROUTES ====================
+
+const ABOUT_FILE = path.join(DATA_DIR, 'about.json');
+
+app.get('/api/about', (req, res) => {
+    res.json(readJSON(ABOUT_FILE, {
+        artistName: 'Magdalena Wichrowska',
+        subtitle: 'Founder & Artist, MAG Atelier',
+        bio: '',
+        portrait: ''
+    }));
+});
+
+app.put('/api/about', requireAuth, upload.single('portrait'), (req, res) => {
+    const about = readJSON(ABOUT_FILE, {});
+    const data = req.body;
+
+    if (data.artistName !== undefined) about.artistName = data.artistName;
+    if (data.subtitle !== undefined) about.subtitle = data.subtitle;
+    if (data.bio !== undefined) about.bio = data.bio;
+
+    if (req.file) {
+        // Delete old portrait
+        if (about.portrait) {
+            const oldPath = path.join(UPLOADS_DIR, about.portrait);
+            if (fs.existsSync(oldPath)) fs.unlinkSync(oldPath);
+        }
+        about.portrait = req.file.filename;
+    }
+
+    writeJSON(ABOUT_FILE, about);
+    res.json(about);
 });
 
 // ==================== SETTINGS ROUTES ====================

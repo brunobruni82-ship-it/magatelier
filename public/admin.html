@@ -40,6 +40,37 @@
             </div>
             <div class="artwork-admin-grid" id="artworks-grid"></div>
 
+            <!-- About Page Section -->
+            <div class="section-header" style="margin-top:2rem;">
+                <h2>About Page</h2>
+                <button class="btn btn-primary" id="btn-save-about">Save About</button>
+            </div>
+            <div class="about-admin-card">
+                <div class="about-admin-grid">
+                    <div class="about-portrait-area">
+                        <div class="drop-zone" id="portrait-drop-zone">
+                            <input type="file" id="portrait-file" accept="image/*">
+                            <p>Drop portrait here or click</p>
+                            <img id="portrait-preview" style="display:none;">
+                        </div>
+                    </div>
+                    <div class="about-fields-area">
+                        <div class="form-group">
+                            <label>Artist Name</label>
+                            <input type="text" id="about-name" placeholder="Magdalena Wichrowska">
+                        </div>
+                        <div class="form-group">
+                            <label>Subtitle / Role</label>
+                            <input type="text" id="about-subtitle" placeholder="Founder & Artist, MAG Atelier">
+                        </div>
+                        <div class="form-group">
+                            <label>Bio</label>
+                            <textarea id="about-bio" rows="5" placeholder="Artist biography..."></textarea>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
             <!-- Settings Section -->
             <div class="section-header" style="margin-top:2rem;">
                 <h2>Gallery Settings</h2>
@@ -110,9 +141,15 @@
                         <input type="number" id="art-year" placeholder="2025">
                     </div>
                 </div>
-                <div class="form-group">
-                    <label>Medium</label>
-                    <input type="text" id="art-medium" placeholder="Oil on canvas">
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem;">
+                    <div class="form-group">
+                        <label>Medium</label>
+                        <input type="text" id="art-medium" placeholder="Oil on canvas">
+                    </div>
+                    <div class="form-group">
+                        <label>Dimensions</label>
+                        <input type="text" id="art-dimensions" placeholder="30x40 inch">
+                    </div>
                 </div>
                 <div class="form-actions">
                     <button type="button" class="btn btn-outline" id="modal-cancel">Cancel</button>
